@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context" xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"
+        default-init-method="defaultMethod"
+        default-destroy-method="destroyDefaultMethod"
+        > <!-- bean definitions here -->
+        
+        <context:property-placeholder location="classpath:Car.properties"/>
+
+
+
+       <bean id="nano" class="com.SpringDemo.Nano">
+       <constructor-arg ref="engine"></constructor-arg>
+       </bean>
+       
+       
+       
+       <bean id="bmw" class="com.SpringDemo.Bmw">
+       <constructor-arg ref="engine"></constructor-arg>
+       </bean>
+       
+       <bean id="audi" class="com.SpringDemo.Audi">
+       <init-method="myStartUp" destroy-method="myStartUpEnd">
+       <property name="e" ref="engine"></property>
+       <property name="color" value="${color}"></property>
+       <property name="price" value="${price}"></property>
+       
+       </bean>
+       
+       
+       <bean id="engine" class="com.SpringDemo.RocketEngine"></bean>
+       
+       
+</beans>
